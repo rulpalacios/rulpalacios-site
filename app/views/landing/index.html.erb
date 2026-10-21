@@ -241,48 +241,54 @@
             >
               <div class="flex flex-col gap-16">
                 <article class="group relative flex flex-col items-start">
-                  <h2
-                    class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100"
+                  <div
+                    class="relative z-10 aspect-video w-full overflow-hidden rounded-2xl bg-zinc-100 ring-1 ring-zinc-900/5 dark:bg-zinc-800 dark:ring-white/10"
                   >
-                    <div
-                      class="absolute -inset-y-6 -inset-x-4 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl"
-                    ></div>
-                    <a
-                      href="articles/crafting-a-design-system-for-a-multiplanetary-future"
-                      ><span
-                        class="absolute -inset-y-6 -inset-x-4 z-20 sm:-inset-x-6 sm:rounded-2xl"
-                      ></span
-                      ><span class="relative z-10"
-                        >Crafting a design system for a multiplanetary
-                        future</span
-                      ></a
-                    >
-                  </h2>
-                  <time
-                    class="relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-400 pl-3.5"
-                    datetime="2022-09-05"
-                    ><span
+                    <img
+                      src="https://i.ytimg.com/vi/gCQXn_6K5Jo/maxresdefault.jpg"
+                      alt=""
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div
+                    class="relative z-10 mt-6 flex items-center pl-3.5 text-sm text-zinc-500 dark:text-zinc-400"
+                  >
+                    <span
                       class="absolute inset-y-0 left-0 flex items-center"
                       aria-hidden="true"
                       ><span
                         class="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500"
                       ></span></span
-                    >September 5, 2022</time
+                    >Latest course · 2 videos · 13m
+                  </div>
+                  <h2
+                    class="mt-3 text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100"
                   >
+                    <div
+                      class="absolute -inset-y-6 -inset-x-4 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl"
+                    ></div>
+                    <%= link_to courses_path do %>
+                      <span
+                        class="absolute -inset-y-6 -inset-x-4 z-20 sm:-inset-x-6 sm:rounded-2xl"
+                      ></span>
+                      <span class="relative z-10">Agent Skills</span>
+                    <% end %>
+                  </h2>
                   <p
                     class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400"
                   >
-                    Most companies try to stay ahead of the curve when it
-                    comes to visual design, but for Planetaria we needed
-                    to create a brand that would still inspire us 100
-                    years from now when humanity has spread across our
-                    entire solar system.
+                    Learn to create and use Agent Skills to extend what your
+                    AI agents can do and automate complex workflows.
                   </p>
                   <div
                     aria-hidden="true"
                     class="relative z-10 mt-4 flex items-center text-sm font-medium text-brand-500"
                   >
-                    Read article<svg
+                    Browse courses<svg
                       viewBox="0 0 16 16"
                       fill="none"
                       aria-hidden="true"
@@ -402,7 +408,7 @@
                         <dd
                           class="text-xs text-zinc-500 dark:text-zinc-400"
                         >
-                          Sr. Software Engineer and Co-founder
+                          CTO and Co-founder
                         </dd>
                         <dt class="sr-only">Date</dt>
                         <dd
