@@ -1,0 +1,16 @@
+<header class="flex flex-wrap items-center justify-between gap-x-6 pt-7">
+  <%= link_to 'Raúl Palacios', english? && controller_name == 'landing' ? english_root_path : root_path, class: 'tap font-semibold' %>
+  <nav class="flex gap-x-5 text-muted" aria-label="<%= english? ? 'Main' : 'Principal' %>">
+    <% if Post.all.any? %>
+      <%= link_to 'Posts', posts_path(anchor: 'posts'), class: 'tap' %>
+    <% end %>
+    <%= link_to 'Videos', posts_path(anchor: 'videos'), class: 'tap' %>
+    <% if controller_name == 'landing' %>
+      <% if english? %>
+        <%= link_to 'ES', root_path, class: 'tap justify-end', lang: 'es', hreflang: 'es', aria: { label: 'ES, español' } %>
+      <% else %>
+        <%= link_to 'EN', english_root_path, class: 'tap justify-end', lang: 'en', hreflang: 'en', aria: { label: 'EN, English' }, data: { turbo: false } %>
+      <% end %>
+    <% end %>
+  </nav>
+</header>

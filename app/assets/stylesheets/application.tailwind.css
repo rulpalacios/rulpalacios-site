@@ -2,26 +2,131 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-brand-400: #e08a6a;
-  --color-brand-500: #D97757;
-  --color-brand-50:  #fdf2ee;
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('instrument-sans.woff2') format('woff2');
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+@theme {
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --color-page: #0C0C0D;
+  --color-ink: #EDEDEE;
+  --color-muted: #9B9BA1;
+  --color-line: #232326;
+  --color-accent: #E08A6A;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-line);
+  }
+
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Standalone text link with a 44px touch target */
+  .tap {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .page-title {
+    font-size: clamp(28px, 5vw, 34px);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* HTML generated from the posts' Markdown */
+  .post-body {
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 20px;
+    }
+
+    h2 {
+      margin-top: 44px;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin-top: 32px;
+      font-weight: 600;
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    ul,
+    ol {
+      padding-left: 24px;
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    code {
+      font-size: 0.875em;
+    }
+
+    pre {
+      overflow-x: auto;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      padding: 16px;
+      line-height: 1.6;
+      overflow-wrap: normal;
+    }
+
+    blockquote {
+      border-left: 1px solid var(--color-line);
+      padding-left: 16px;
+      color: var(--color-muted);
+    }
   }
 }

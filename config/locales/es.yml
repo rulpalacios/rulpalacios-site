@@ -1,0 +1,5 @@
+es:
+  date:
+    abbr_month_names: [~, ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+    formats:
+      post: "%-d %b %Y"

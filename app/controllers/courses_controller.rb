@@ -1,13 +1,14 @@
 class CoursesController < ApplicationController
-  def index
-  end
-
   def show
     @course = Course.find(params[:id])
   end
 
   def new
     @course = Course.new
+  end
+
+  def edit
+    @course = Course.find(params[:id])
   end
 
   def create
@@ -17,10 +18,6 @@ class CoursesController < ApplicationController
     else
       render :new
     end
-  end
-
-  def edit
-    @course = Course.find(params[:id])
   end
 
   def update
@@ -40,5 +37,4 @@ class CoursesController < ApplicationController
       lessons_attributes: %i[id title src notes _destroy]
     )
   end
-
 end
