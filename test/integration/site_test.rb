@@ -21,6 +21,16 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_select '#videos li', Video.all.size
   end
 
+  test 'home lists jobs without links' do
+    get root_path
+
+    assert_select '#trabajo li', 6
+    assert_select '#trabajo a', 0
+    assert_select '#trabajo img[alt=""]', 6
+    assert_select '#trabajo li', /Bree, CTO y cofundador\s+2021–2022/
+    assert_select '#trabajo li', /CIME, AI Engineering Lead\s+2026–Presente/
+  end
+
   test 'home in English' do
     get '/en'
 
@@ -29,6 +39,15 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_select 'p', "I'm Raúl, based in Puebla, Mexico. I build software with AI agents."
     assert_select 'header a[href=?]', '/', text: 'ES'
     assert_select '#posts time', 'Mar 5, 2026'
+    assert_select '#work li', /Bree, CTO and co-founder\s+2021–2022/
+  end
+
+  test 'the current job is in the work list but not in the metadata' do
+    get '/en'
+
+    assert_select '#work li', /CIME, AI Engineering Lead\s+2026–Present/
+    assert_select 'title', text: /CIME/i, count: 0
+    assert_select 'meta[content*=CIME]', 0
   end
 
   test 'content page lists posts, videos and courses' do

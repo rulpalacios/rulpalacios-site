@@ -62,6 +62,23 @@
     min-height: 44px;
   }
 
+  /* Company logo, level with the first line of its row */
+  .job-logo {
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    /* A hexagon: keep its corners */
+    &[src*='/cime'] {
+      border-radius: 0;
+      object-fit: contain;
+    }
+  }
+
   .page-title {
     font-size: clamp(28px, 5vw, 34px);
     font-weight: 600;

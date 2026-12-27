@@ -5,9 +5,9 @@
     <ul>
       <% rows.each do |name, url, detail| %>
         <li>
-          <%= link_to url, class: 'flex items-baseline justify-between gap-6 py-[11px]' do %>
+          <%= content_tag url ? :a : :div, href: url, class: 'flex items-baseline justify-between gap-6 py-[11px]' do %>
             <span><%= name %></span>
-            <span class="shrink-0 text-[15px] text-muted"><%= detail %></span>
+            <span class="shrink-0 whitespace-nowrap text-[15px] text-muted"><%= detail %></span>
           <% end %>
         </li>
       <% end %>
