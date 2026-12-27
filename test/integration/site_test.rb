@@ -115,19 +115,18 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/posts'
   end
 
-  test 'course admin and account pages still work' do
-    get new_course_path
+  test 'there are no other course pages' do
+    ['/courses/new', '/courses/1', '/courses/1/edit'].each do |path|
+      get path
 
-    assert_response :success
+      assert_response :not_found
+    end
 
-    post '/courses', params: { course: { title: 'Nuevo' } }
+    assert_no_difference('Course.count') { post '/courses', params: { course: { title: 'Nuevo' } } }
+    assert_response :not_found
+  end
 
-    assert_redirected_to course_path(Course.last)
-
-    get edit_course_path(courses(:one))
-
-    assert_response :success
-
+  test 'account pages still work' do
     get new_user_password_path
 
     assert_response :success

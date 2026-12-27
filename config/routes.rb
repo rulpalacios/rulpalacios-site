@@ -8,5 +8,4 @@ Rails.application.routes.draw do
   resources :posts, only: %i[index show], param: :slug
 
   get 'courses', to: redirect('/posts')
-  resources :courses, except: :index
 end
