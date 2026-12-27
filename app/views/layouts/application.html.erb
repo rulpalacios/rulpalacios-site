@@ -1,20 +1,48 @@
 <!DOCTYPE html>
-<html class="dark" lang="es">
+<html class="dark" lang="<%= page_lang %>">
   <head>
-    <title>raul palacios</title>
+    <meta charset="utf-8">
+    <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Sr. Software Engineer based in Mexico City. 9+ years shipping production software, focused on LLM agents, MCP servers, and RAG systems. Tutorials and open-source.">
+    <meta name="description" content="<%= page_description %>">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0C0C0D">
+    <link rel="canonical" href="<%= page_url %>">
+
+    <meta property="og:site_name" content="<%= ApplicationHelper::SITE_NAME %>">
+    <meta property="og:type" content="<%= content_for(:og_type) || 'website' %>">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:url" content="<%= page_url %>">
+    <meta property="og:locale" content="<%= english? ? 'en_US' : 'es_MX' %>">
+    <meta property="og:image" content="<%= content_for(:og_image) || image_url('landing/rul.webp') %>">
+    <meta name="twitter:card" content="<%= content_for?(:og_image) ? 'summary_large_image' : 'summary' %>">
+    <meta name="twitter:title" content="<%= page_title %>">
+    <meta name="twitter:description" content="<%= page_description %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <link rel="preload" href="<%= asset_path('instrument-sans.woff2') %>" as="font" type="font/woff2" crossorigin>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-<%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
-    <%= yield :head if content_for?(:head) %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+    <%= yield :head %>
   </head>
 
-  <body class="flex h-full flex-col bg-zinc-50 dark:bg-black">
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-    <%= yield %>
+  <%# Turbo 7 keeps the old <html lang> between visits, so links that change language load the full page. %>
+  <body <%= 'data-turbo="false"'.html_safe if english? %>>
+    <div class="mx-auto max-w-[660px] px-6 pb-20">
+      <%= render 'shared/header' %>
+
+      <main>
+        <% [notice, alert].compact_blank.each do |message| %>
+          <p class="mt-6 text-muted" role="status"><%= message %></p>
+        <% end %>
+        <%= yield %>
+      </main>
+
+      <% unless controller_name == 'landing' %>
+        <footer class="mt-15"><%= render 'shared/social_links' %></footer>
+      <% end %>
+    </div>
   </body>
 </html>

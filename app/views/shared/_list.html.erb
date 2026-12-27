@@ -1,0 +1,16 @@
+<%# locals: (title:, rows:) -%>
+<% if rows.any? %>
+  <section class="mt-15" id="<%= title.downcase %>" aria-labelledby="<%= title.downcase %>-title">
+    <h2 class="font-medium text-muted" id="<%= title.downcase %>-title"><%= title %></h2>
+    <ul>
+      <% rows.each do |name, url, detail| %>
+        <li>
+          <%= content_tag url ? :a : :div, href: url, class: 'flex items-baseline justify-between gap-6 py-[11px]' do %>
+            <span><%= name %></span>
+            <span class="shrink-0 whitespace-nowrap text-[15px] text-muted"><%= detail %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

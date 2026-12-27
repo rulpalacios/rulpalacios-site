@@ -1,0 +1,19 @@
+<% content_for :title, @post.title %>
+<% content_for :description, @post.description %>
+<% content_for :og_type, 'article' %>
+<% content_for :og_image, @post.video.thumbnail_url if @post.video %>
+
+<article class="mt-15">
+  <p class="text-[15px] text-muted"><%= post_date(@post) %></p>
+  <h1 class="page-title mt-2"><%= @post.title %></h1>
+
+  <% if @post.video %>
+    <%= link_to @post.video.url, class: 'mt-8 flex min-h-11 items-center gap-3 border border-line px-4 py-3' do %>
+      <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" /></svg>
+      <span class="grow"><%= @post.video.title %></span>
+      <span class="shrink-0 text-[15px] text-muted"><%= @post.video.duration %></span>
+    <% end %>
+  <% end %>
+
+  <div class="post-body mt-8"><%== @post.body_html %></div>
+</article>

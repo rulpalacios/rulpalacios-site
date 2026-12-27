@@ -1,0 +1,8 @@
+<% content_for :title, 'Posts y videos' %>
+<% content_for :description, 'Posts, videos y cursos de Raúl Palacios sobre agentes de IA, Rails, Ruby, React y JavaScript.' %>
+
+<h1 class="mt-15 text-[28px] leading-tight font-semibold">Posts y videos</h1>
+
+<%= render 'shared/list', title: 'Posts', rows: post_rows %>
+<%= render 'shared/list', title: 'Videos', rows: video_rows %>
+<%= render 'shared/list', title: 'Cursos', rows: playlist_rows %>

@@ -2,6 +2,6 @@
   <defs>
     <style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700&amp;display=swap');</style>
   </defs>
-  <rect width="80" height="80" rx="14" fill="#111111"/>
-  <text x="40" y="52" text-anchor="middle" font-family="Nunito, sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="#888888">RP</text>
+  <rect width="80" height="80" rx="14" fill="#232326"/>
+  <text x="40" y="52" text-anchor="middle" font-family="Nunito, sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="#EDEDEE">RP</text>
 </svg>

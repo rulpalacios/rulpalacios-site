@@ -1,0 +1,19 @@
+<%# locals: (paragraphs:) -%>
+<% content_for :title, 'AI Engineering Lead' %>
+<% content_for :head do %>
+  <link rel="alternate" hreflang="es" href="<%= root_url %>">
+  <link rel="alternate" hreflang="en" href="<%= english_root_url %>">
+<% end %>
+
+<%= image_tag 'landing/rul.webp', alt: 'Raúl Palacios', width: 64, height: 64, class: 'mt-[88px] size-16 rounded-full object-cover object-top' %>
+<h1 class="page-title mt-6">AI Engineering Lead</h1>
+<div class="mt-4 mb-5 space-y-4 text-[19px] text-muted">
+  <% paragraphs.each do |paragraph| %>
+    <p><%= paragraph %></p>
+  <% end %>
+</div>
+<%= render 'shared/social_links' %>
+
+<%= render 'shared/list', title: 'Posts', rows: post_rows %>
+<%= render 'shared/list', title: 'Videos', rows: video_rows %>
+<%= render 'shared/list', title: english? ? 'Work' : 'Trabajo', rows: job_rows %>

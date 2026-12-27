@@ -1,24 +1,46 @@
-# README
+# rulpalacios-site
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Sitio personal de Raúl Palacios, hecho con Rails y Tailwind CSS.
 
-Things you may want to cover:
+## Desarrollo
 
-* Ruby version
+Necesitas Ruby 3.2.2, Node 20 o posterior, Yarn y PostgreSQL.
 
-* System dependencies
+```bash
+bundle install
+yarn install
+yarn build && yarn build:css
+bin/rails db:prepare
+bin/dev
+```
 
-* Configuration
+Pruebas: `bin/rails test`
 
-* Database creation
+## Agregar un post
 
-* Database initialization
+Crea `content/posts/<slug>.md`. El nombre del archivo es la URL: `/posts/<slug>`.
 
-* How to run the test suite
+```markdown
+---
+title: "Título del post"
+date: 2027-01-15
+description: "Una frase para buscadores y redes."
+draft: true
+video: # opcional
+  id: "gCQXn_6K5Jo"
+  title: "Título del video"
+  duration: "2:33"
+---
 
-* Services (job queues, cache servers, search engines, etc.)
+Texto en Markdown.
+```
 
-* Deployment instructions
+Con `draft: true` el post solo se ve en desarrollo. Para publicarlo, borra esa línea y despliega el sitio. Si no hay posts publicados, la lista y el enlace "Posts" no aparecen.
 
-* ...
+## Agregar un video
+
+Agrega una línea a `config/videos.yml`, en el lugar donde quieras que aparezca:
+
+```yaml
+- { id: "ID_DE_YOUTUBE", title: "Título", duration: "12:48" }
+```
